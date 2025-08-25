@@ -1,4 +1,4 @@
-# 🌍 Reverse GPS - Meme Edition 😂
+<img width="1281" height="871" alt="image" src="https://github.com/user-attachments/assets/1d5266fe-995a-4442-9a8c-3c3ea407fc5e" /># 🌍 Reverse GPS - Meme Edition 😂
 
 A fun little web app that proudly tells you **where you are NOT** 🚫.  
 Built with **HTML, CSS, and JavaScript**, this app randomly shows funny meme-locations every few seconds with animations, emoji rain, sound effects, and even a Meme Meter! 🎉
@@ -20,3 +20,4 @@ Built with **HTML, CSS, and JavaScript**, this app randomly shows funny meme-loc
 1. Clone this repo:
    ```bash
    git clone https://github.com/YourUsername/Reverse_GPS.git
+<img width="1281" height="871" alt="image" src="https://github.com/user-attachments/assets/f96cb1d0-9394-40d8-90e6-5036ddc007bc" />
