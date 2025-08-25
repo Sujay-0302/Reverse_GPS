@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reverse GPS - Ultimate Meme Edition</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      animation: gradientShift 12s ease infinite;
+      background-size: 400% 400%;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      margin-bottom: 20px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    #output {
+      background: #fff;
+      padding: 25px 40px;
+      border-radius: 20px;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #333;
+      box-shadow: 0px 8px 30px rgba(0,0,0,0.3);
+      transition: all 0.6s ease;
+      max-width: 85%;
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    #output.spin {
+      animation: spin 1s ease;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg) scale(0.8); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    /* Earthquake effect */
+    .shake {
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      0% { transform: translate(2px, 2px); }
+      25% { transform: translate(-2px, -2px); }
+      50% { transform: translate(3px, -1px); }
+      75% { transform: translate(-3px, 2px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #ff6a00, #ee0979);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.2) rotate(-3deg);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.9rem;
+      color: white;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    #funfact {
+      position: absolute;
+      top: 10px;
+      background: yellow;
+      padding: 10px 20px;
+      border-radius: 15px;
+      font-weight: bold;
+      display: none;
+      animation: pop 0.5s ease;
+    }
+
+    /* Meme meter progress bar */
+    #meter {
+      margin-top: 20px;
+      width: 60%;
+      height: 15px;
+      background: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    #meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff0080, #ff8c00);
+      transition: width 0.5s;
+    }
+
+    /* Emoji rain */
+    .emoji {
+      position: absolute;
+      font-size: 2rem;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      from { transform: translateY(-50px); opacity: 1; }
+      to { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌍 Reverse GPS - Ultimate Meme Edition</h1>
+  <div id="output">❌ You are not in Paris 🗼</div>
+  <button onclick="changeLocation()">😂 Change Now</button>
+  <div id="meter"><div id="meter-fill"></div></div>
+  <footer>Press SPACEBAR to also change 🚀</footer>
+  <div id="funfact">💡 Fun fact loading...</div>
+
+  <!-- Sounds -->
+  <audio id="beep" src="https://www.soundjay.com/buttons/sounds/beep-07.mp3"></audio>
+  <audio id="laugh" src="https://www.soundjay.com/human/sounds/human-laugh-1.mp3"></audio>
+
+  <script>
+    const notLocations = [
+      "❌ You are not in Hogwarts 🧙‍♂️",
+      "❌ You are not in Mordor 💍",
+      "❌ You are not in Wakanda 🦸",
+      "❌ You are not in Jurassic Park 🦖",
+      "❌ You are not in Doraemon’s Pocket 🎒",
+      "❌ You are not at Saravana Bhavan 🍲",
+      "❌ You are not in Vadivelu Meme Land 🤣",
+      "❌ You are not in Spiderman’s Web 🕸️",
+      "❌ You are not in Super Mario’s Pipe 🍄",
+      "❌ You are not in Netflix Binge 🎬",
+      "❌ You are not inside a Pizza Box 🍕",
+      "❌ You are not in PUBG Match 🎮",
+      "❌ You are not in TikTok cringe 😅",
+      "❌ You are not in Chennai Auto Stand 🚖",
+      "❌ You are not in Dora’s Backpack 🎒",
+      "❌ You are not in Google’s Secret Basement 🏢"
+    ];
+
+    const funFacts = [
+      "😂 Fun fact: 99% of memes are created instead of doing assignments!",
+      "🍕 Someone once delivered pizza to the International Space Station 🚀",
+      "📶 WiFi can go through walls… but not through your mom’s anger!",
+      "🙃 Fun fact: Most memes are born at 3 AM when you should be sleeping!",
+      "🎮 Every gamer has whispered ‘just one more game’… and lied.",
+      "📱 Your phone battery dies faster when you’re waiting for an OTP.",
+      "🤣 Without memes, the internet would just be LinkedIn."
+    ];
+
+    let meterLevel = 0;
+
+    function randomColor() {
+      const colors = ["#FF5733", "#33FF57", "#3380FF", "#FF33A6", "#FFD433", "#33FFF6"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function dropEmoji() {
+      const emojis = ["😂", "🍕", "🎮", "🤡", "🔥", "🚀", "💀"];
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.style.left = Math.random() * window.innerWidth + "px";
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      document.body.appendChild(emoji);
+      setTimeout(() => emoji.remove(), 3000);
+    }
+
+    function changeLocation() {
+      const output = document.getElementById("output");
+      const beep = document.getElementById("beep");
+      const laugh = document.getElementById("laugh");
+      const funfact = document.getElementById("funfact");
+      const meterFill = document.getElementById("meter-fill");
+
+      output.classList.add("spin");
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * notLocations.length);
+        output.textContent = notLocations[randomIndex];
+        output.style.color = randomColor();
+        output.style.fontSize = (1.5 + Math.random() * 1.5) + "rem"; // funny wobble
+        output.classList.remove("spin");
+
+        // Sounds
+        Math.random() > 0.5 ? beep.play() : laugh.play();
+
+        // Screen shake occasionally
+        if (Math.random() > 0.6) document.body.classList.add("shake");
+        setTimeout(() => document.body.classList.remove("shake"), 400);
+
+        // Emoji rain
+        for (let i = 0; i < 5; i++) setTimeout(dropEmoji, i * 300);
+
+        // Fun facts
+        if (Math.random() > 0.7) {
+          funfact.style.display = "block";
+          funfact.textContent = funFacts[Math.floor(Math.random() * funFacts.length)];
+          setTimeout(() => { funfact.style.display = "none"; }, 4000);
+        }
+
+        // Meme meter increases
+        meterLevel = Math.min(100, meterLevel + 10);
+        meterFill.style.width = meterLevel + "%";
+      }, 500);
+    }
+
+    // Auto change every 8 sec
+    setInterval(changeLocation, 8000);
+    changeLocation();
+
+    // Keyboard shortcut
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        changeLocation();
+      }
+    });
+  </script>
+</body>
+</html>
